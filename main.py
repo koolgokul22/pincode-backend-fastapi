@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
-from exceptions import invalid_pincode_handler, InvalidPincodeException, pincode_not_found_handler, PincodeNotFoundException, validation_error_handler
+from exceptions import pincode_not_found_handler, PincodeNotFoundException, validation_error_handler
 from data import pincode_db
 from models import Pincode, PincodeResponse, BulkPincodeRequest, BulkPincodeResponse
 
@@ -10,7 +10,6 @@ app = FastAPI(
 )
 
 
-app.add_exception_handler(InvalidPincodeException, invalid_pincode_handler)
 app.add_exception_handler(PincodeNotFoundException, pincode_not_found_handler)
 app.add_exception_handler(RequestValidationError, validation_error_handler)
 

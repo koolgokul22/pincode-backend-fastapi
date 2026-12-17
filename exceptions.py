@@ -9,13 +9,6 @@ class PincodeNotFoundException(Exception):
         super().__init__(f"Pincode {pincode} not found")
 
         
-class InvalidPincodeException(Exception):
-    def __init__(self, pincode: str, msg: str):
-        self.pincode = pincode
-        self.msg = msg
-        super().__init__(f"Invalid pincode {pincode}: {msg}")
-        
-        
 #create exception handlers
 
 async def pincode_not_found_handler(request:Request, exc:PincodeNotFoundException) -> JSONResponse:
@@ -30,18 +23,6 @@ async def pincode_not_found_handler(request:Request, exc:PincodeNotFoundExceptio
     ) 
     
     
-async def invalid_pincode_handler(request:Request, exc:InvalidPincodeException)-> JSONResponse:
-    return JSONResponse(
-        status_code=400,
-        content={
-            "error":"INVALID_PINCODE",
-            "message":f"Invalid pincode entered - {exc.pincode} - {exc.msg}",
-            "pincode":exc.pincode,
-            "path":request.url.path
-        }
-    )
-
-
 async def validation_error_handler(request: Request, exc: RequestValidationError) -> JSONResponse:
     return JSONResponse(
         status_code=400,
