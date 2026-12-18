@@ -2,6 +2,7 @@
 
 **A FastAPI service that looks up Indian postal pincodes and returns the city, district and state, one at a time or in bulk.**
 
+[![CI](https://github.com/koolgokul22/pincode-backend-fastapi/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/koolgokul22/pincode-backend-fastapi/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![Pydantic](https://img.shields.io/badge/Pydantic_v2-E92063?logo=pydantic&logoColor=white)

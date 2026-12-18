@@ -53,3 +53,25 @@ def test_bulk_lookup_rejects_bad_pincode():
     response = client.post("/pincode/bulk", json={"pincodes": ["110001", "abc"]})
     assert response.status_code == 400
     assert response.json()["error"] == "INVALID_PINCODE"
+
+
+def test_valid_pincode_returns_all_fields():
+    body = client.get("/pincode/110001").json()
+    assert set(body) == {"pincode", "city", "state", "district"}
+    assert body["pincode"] == "110001"
+
+
+def test_not_found_message_names_the_pincode():
+    body = client.get("/pincode/999999").json()
+    assert body["pincode"] == "999999"
+    assert body["path"] == "/pincode/999999"
+
+
+def test_bulk_lookup_rejects_empty_list():
+    response = client.post("/pincode/bulk", json={"pincodes": []})
+    assert response.status_code == 400
+
+
+def test_bulk_lookup_rejects_more_than_20():
+    response = client.post("/pincode/bulk", json={"pincodes": ["110001"] * 21})
+    assert response.status_code == 400
